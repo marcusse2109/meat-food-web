@@ -47,3 +47,9 @@ export type MarketingPage = {
   highlights: { title: string; description: string }[];
 };
 
+export type NavigationItem = {
+  label: string;
+  href?: string;
+  description?: string;
+  children?: NavigationItem[];
+};

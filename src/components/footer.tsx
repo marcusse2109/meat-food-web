@@ -2,6 +2,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 import { productCategories, siteConfig, solutions } from "@/data/site";
+import { productCategoryHref } from "@/lib/routes";
 
 export function Footer() {
   return (
@@ -26,7 +27,7 @@ export function Footer() {
         <div>
           <h3>Sản phẩm</h3>
           {productCategories.map((category) => (
-            <Link href={`/san-pham/${category.slug}`} key={category.slug}>
+            <Link href={productCategoryHref(category)} key={category.slug}>
               {category.name}
             </Link>
           ))}
@@ -54,4 +55,3 @@ export function Footer() {
     </footer>
   );
 }
-

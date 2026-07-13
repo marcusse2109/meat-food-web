@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, ProductCard, SectionHeading } from "@/components/ui";
+import { productCategoryHref } from "@/lib/routes";
 import { getProductCategories, getProducts } from "@/services/content";
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ export default function ProductsPage() {
       <section className="section category-overview">
         <div className="container category-overview__grid">
           {categories.map((category, index) => (
-            <Link href={`/san-pham/${category.slug}`} className="category-overview__item" key={category.slug}>
+            <Link href={productCategoryHref(category)} className="category-overview__item" key={category.slug}>
               <div className="image-wrap"><Image src={category.image} alt={category.name} fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
               <div><span>0{index + 1} · {category.eyebrow}</span><h2>{category.name}</h2><p>{category.description}</p><b>Khám phá danh mục <ArrowRight size={17} /></b></div>
             </Link>
@@ -42,4 +43,3 @@ export default function ProductsPage() {
     </>
   );
 }
-

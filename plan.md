@@ -1,7 +1,7 @@
 # Kế hoạch triển khai Meat Food Web
 
 > Cập nhật: 13/07/2026  
-> Trạng thái: Giai đoạn 1 — MVP Next.js UI
+> Trạng thái: Giai đoạn 1.1 — Navigation & Information Architecture hoàn thành
 
 ## Phạm vi đã chốt
 
@@ -27,6 +27,19 @@
 - [x] Thêm metadata, sitemap, robots và structured data mẫu.
 - [x] Hoàn thiện form báo giá dạng demo có validation phía trình duyệt.
 - [ ] Khách hàng duyệt UI và nội dung mẫu.
+
+## Giai đoạn 1.1 — Navigation & Information Architecture
+
+- [x] Chuẩn hóa sitemap theo đúng cấu trúc Level 1, Level 2 và Level 3 trong tài liệu khách hàng.
+- [x] Bổ sung mục Trang chủ ở Level 1 và hoàn thiện 6 nhóm nội dung: banner, đối tác, giới thiệu, dịch vụ, chứng nhận và CTA.
+- [x] Xây mega menu desktop hiển thị tối đa đến Level 3.
+- [x] Xây accordion menu mobile theo cùng cấu trúc phân cấp.
+- [x] Các mục Level 1 có mục con chỉ mở/đóng menu, không điều hướng sang trang khác.
+- [x] Level 4 không xuất hiện trong mega menu; người dùng truy cập từ trang danh sách Level 3.
+- [x] Bổ sung route phân cấp cho Giới thiệu, Sản phẩm, Thông tin và Vào Bếp.
+- [x] Giữ tương thích URL cũ bằng permanent redirect `308` sang route mới.
+- [x] Cập nhật internal link, metadata và sitemap theo route mới.
+- [x] Kiểm tra production: route mới trả `200`, route cũ chuyển hướng đúng.
 
 ## Giai đoạn 2 — Strapi (chưa triển khai)
 

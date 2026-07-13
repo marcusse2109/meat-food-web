@@ -4,6 +4,7 @@ import type {
   Product,
   ProductCategory,
   Solution,
+  NavigationItem,
 } from "@/types/content";
 
 export const siteConfig = {
@@ -299,12 +300,72 @@ export const marketingPages: MarketingPage[] = [
   },
 ];
 
-export const navItems = [
-  { label: "Giới thiệu", href: "/gioi-thieu" },
-  { label: "Sản phẩm", href: "/san-pham" },
-  { label: "Giải pháp", href: "/giai-phap/horeca" },
-  { label: "Thông tin", href: "/thong-tin" },
-  { label: "Vào bếp", href: "/vao-bep" },
+export const navItems: NavigationItem[] = [
+  { label: "Trang chủ", href: "/" },
+  {
+    label: "Giới thiệu",
+    description: "Câu chuyện, năng lực và nền tảng tạo nên niềm tin.",
+    children: [
+      { label: "Tổng quan công ty", href: "/gioi-thieu/tong-quan-cong-ty" },
+      { label: "Tại sao chọn chúng tôi", href: "/gioi-thieu/tai-sao-chon-chung-toi" },
+      { label: "Đối tác & thương hiệu", href: "/gioi-thieu/doi-tac-thuong-hieu" },
+      { label: "Chứng nhận", href: "/gioi-thieu/chung-nhan" },
+    ],
+  },
+  {
+    label: "Sản phẩm",
+    description: "Danh mục thịt và thực phẩm cho từng mô hình B2B.",
+    children: [
+      {
+        label: "Thịt nguyên liệu",
+        children: [
+          { label: "Nhập khẩu", href: "/san-pham/thit-nguyen-lieu/nhap-khau" },
+          { label: "Xuất khẩu", href: "/san-pham/thit-nguyen-lieu/xuat-khau" },
+        ],
+      },
+      {
+        label: "Ready to Eat",
+        children: [{ label: "Sản phẩm", href: "/san-pham/ready-to-eat" }],
+      },
+      {
+        label: "Ready to Cook",
+        children: [{ label: "Sản phẩm", href: "/san-pham/ready-to-cook" }],
+      },
+    ],
+  },
+  {
+    label: "Giải pháp",
+    description: "Hướng cung ứng phù hợp với từng kênh kinh doanh.",
+    children: [
+      { label: "Nhà hàng (HoReCa)", href: "/giai-phap/horeca" },
+      { label: "Siêu thị", href: "/giai-phap/sieu-thi" },
+      { label: "Đại lý", href: "/giai-phap/dai-ly" },
+    ],
+  },
+  {
+    label: "Thông tin",
+    description: "Tin tức, kiến thức và cập nhật từ doanh nghiệp.",
+    children: [
+      { label: "Tin công ty", href: "/thong-tin/tin-cong-ty" },
+      { label: "Kiến thức", href: "/thong-tin/kien-thuc" },
+      { label: "Tin tức", href: "/thong-tin/tin-tuc" },
+    ],
+  },
+  {
+    label: "Vào bếp",
+    description: "Cảm hứng món ngon và hướng dẫn trực quan.",
+    children: [
+      {
+        label: "Các món ăn ngon",
+        children: [{ label: "Danh sách món ăn", href: "/vao-bep/cac-mon-an-ngon" }],
+      },
+      {
+        label: "Video hướng dẫn",
+        children: [{ label: "Danh sách video", href: "/vao-bep/video-huong-dan" }],
+      },
+    ],
+  },
+  { label: "Khách hàng & đối tác", href: "/khach-hang-doi-tac" },
   { label: "Liên hệ", href: "/lien-he" },
+  { label: "Tuyển dụng", href: "/tuyen-dung" },
 ];
-

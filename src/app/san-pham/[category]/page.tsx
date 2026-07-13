@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { InlineQuote, PageHero, ProductCard } from "@/components/ui";
 import { getProductCategories, getProductCategory, getProductsByCategory } from "@/services/content";
 
@@ -16,6 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const { category: slug } = await params;
+  if (slug === "thit-nhap-khau") permanentRedirect("/san-pham/thit-nguyen-lieu/nhap-khau");
+  if (slug === "thit-xuat-khau") permanentRedirect("/san-pham/thit-nguyen-lieu/xuat-khau");
   const category = getProductCategory(slug);
   if (!category) notFound();
   const products = getProductsByCategory(slug);
@@ -32,4 +34,3 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
     </>
   );
 }
-

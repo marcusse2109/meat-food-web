@@ -1,16 +1,23 @@
 import type { MetadataRoute } from "next";
-import { getArticles, getMarketingPages, getProductCategories, getProducts, getSolutions } from "@/services/content";
+import { getArticles, getProductCategories, getProducts, getSolutions } from "@/services/content";
+import { articleHref, productCategoryHref, productHref } from "@/lib/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://demo.mocvietfoods.vn";
-  const staticRoutes = ["", "/san-pham", "/giai-phap", "/thong-tin", "/vao-bep", "/lien-he", "/nhan-bao-gia", "/tuyen-dung"];
+  const staticRoutes = ["", "/san-pham", "/giai-phap", "/thong-tin", "/thong-tin/tin-cong-ty", "/thong-tin/kien-thuc", "/thong-tin/tin-tuc", "/vao-bep", "/vao-bep/cac-mon-an-ngon", "/vao-bep/video-huong-dan", "/khach-hang-doi-tac", "/lien-he", "/nhan-bao-gia", "/tuyen-dung"];
+  const aboutRoutes = [
+    "/gioi-thieu/tong-quan-cong-ty",
+    "/gioi-thieu/tai-sao-chon-chung-toi",
+    "/gioi-thieu/doi-tac-thuong-hieu",
+    "/gioi-thieu/chung-nhan",
+  ];
   const routes = [
     ...staticRoutes,
-    ...getMarketingPages().map((page) => `/${page.slug}`),
-    ...getProductCategories().map((category) => `/san-pham/${category.slug}`),
-    ...getProducts().map((product) => `/san-pham/${product.category}/${product.slug}`),
+    ...aboutRoutes,
+    ...getProductCategories().map(productCategoryHref),
+    ...getProducts().map(productHref),
     ...getSolutions().map((solution) => `/giai-phap/${solution.slug}`),
-    ...getArticles().map((article) => article.category === "cong-thuc" || article.category === "video" ? `/vao-bep/${article.category}/${article.slug}` : `/thong-tin/${article.category}/${article.slug}`),
+    ...getArticles().map(articleHref),
   ];
   return routes.map((route) => ({ url: `${base}${route}`, lastModified: new Date("2026-07-13"), changeFrequency: route ? "monthly" : "weekly", priority: route ? 0.7 : 1 }));
 }

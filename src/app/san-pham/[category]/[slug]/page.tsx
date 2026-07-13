@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, Check, Package, Snowflake, Tag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs, ProductCard, SectionHeading } from "@/components/ui";
 import { getProductBySlug, getProductCategory, getProducts, getProductsByCategory } from "@/services/content";
 
@@ -18,6 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const { category: categorySlug, slug } = await params;
+  if (categorySlug === "thit-nhap-khau") permanentRedirect(`/san-pham/thit-nguyen-lieu/nhap-khau/${slug}`);
+  if (categorySlug === "thit-xuat-khau") permanentRedirect(`/san-pham/thit-nguyen-lieu/xuat-khau/${slug}`);
   const product = getProductBySlug(slug);
   const category = getProductCategory(categorySlug);
   if (!product || !category || product.category !== categorySlug) notFound();
@@ -51,4 +53,3 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     </>
   );
 }
-

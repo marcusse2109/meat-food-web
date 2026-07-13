@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { articleHref, productHref } from "@/lib/routes";
 import type { Article, Product } from "@/types/content";
 
 export function SectionHeading({
@@ -72,16 +73,17 @@ export function PageHero({
 }
 
 export function ProductCard({ product }: { product: Product }) {
+  const href = productHref(product);
   return (
     <article className="product-card">
-      <Link className="product-card__media image-wrap" href={`/san-pham/${product.category}/${product.slug}`}>
+      <Link className="product-card__media image-wrap" href={href}>
         <Image src={product.image} alt={product.name} fill sizes="(max-width: 700px) 100vw, 33vw" />
         <span>{product.origin}</span>
       </Link>
       <div className="product-card__body">
         <p>{product.packaging}</p>
-        <h3><Link href={`/san-pham/${product.category}/${product.slug}`}>{product.name}</Link></h3>
-        <Link className="text-link" href={`/san-pham/${product.category}/${product.slug}`}>
+        <h3><Link href={href}>{product.name}</Link></h3>
+        <Link className="text-link" href={href}>
           Xem sản phẩm <ArrowRight size={17} />
         </Link>
       </div>
@@ -89,8 +91,8 @@ export function ProductCard({ product }: { product: Product }) {
   );
 }
 
-export function ArticleCard({ article, hrefBase = "/thong-tin" }: { article: Article; hrefBase?: string }) {
-  const href = `${hrefBase}/${article.category}/${article.slug}`;
+export function ArticleCard({ article }: { article: Article; hrefBase?: string }) {
+  const href = articleHref(article);
   return (
     <article className="article-card">
       <Link className="article-card__media image-wrap" href={href}>
@@ -119,4 +121,3 @@ export function InlineQuote() {
     </section>
   );
 }
-
